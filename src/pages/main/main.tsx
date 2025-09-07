@@ -26,6 +26,7 @@ const Tutorial = lazy(() => import('../tutorials'));
 const BotsPage = lazy(() => import('../bots/freebots'));
 const Copytrading = lazy(() => import('../copy-trading/copy-trading'));
 const SmartTrader = lazy(() => import('../smart-trader'));
+const ProTool = lazy(() => import('../pro-tool'));
 
 
 const DashboardIcon = () => (
@@ -216,6 +217,58 @@ const BotsPage = lazy(() => import('../bots/freebots'));
                                 <Chart show_digits_stats={false} />
                             </Suspense>
                         </div>
+
+                        <div
+                                label={
+                                    <>
+                                        <FreeBotsIcon />
+                                        <Localize i18n_default_text='Smart Trader' />
+                                    </>
+                                }
+                                id='id-smart-trader'
+                            >
+                                <Suspense
+                                    fallback={
+                                        <ChunkLoader message={localize('Please wait, loading Smart Trader...')} />
+                                    }
+                                >
+                                    <SmartTrader />
+                                </Suspense>
+                            </div>
+
+                            
+                       <div
+                            label={<><FreeBotsIcon /><Localize i18n_default_text='Starlite Bots' /></>}
+                            id='id-free-bots'
+                            onClick={() => handleLinkChange('bots')}
+                            style={{ cursor: 'pointer' }}
+                        >
+                            <Suspense fallback={<ChunkLoader message={localize('Please wait, loading Bots page...')} />}>
+                                <BotsPage
+                                    onBotSelect={() => {
+                                        handleTabChange(DBOT_TABS.BOT_BUILDER);
+                                    }}
+                                />
+                            </Suspense>
+                        </div>
+
+                         <div label={<><TradingHubIcon /><Localize i18n_default_text='Copy Trading' /></>} id='id-signals'>
+                            <Suspense fallback={<ChunkLoader message={localize('Please wait, loading page...')} />}>
+                                <Copytrading/>
+                            </Suspense>
+                        </div>
+
+                                <div label={<><AnalysisToolIcon /><Localize i18n_default_text='Proo Tool' /></>} id='id-signals'>
+                            <Suspense fallback={<ChunkLoader message={localize('Please wait, loading page...')} />}>
+                                <ProTool/>
+                            </Suspense>
+                        </div>
+
+
+
+
+
+
                         <div label={<><TutorialsIcon /><Localize i18n_default_text='Tutorials' /></>} id='id-tutorials'>
                             <Suspense fallback={<ChunkLoader message={localize('Please wait, loading tutorials...')} />}>
                                 <Tutorial handleTabChange={handleTabChange} />
@@ -284,51 +337,12 @@ const BotsPage = lazy(() => import('../bots/freebots'));
                         </div>
                         
 
-                        <div label={<><TradingHubIcon /><Localize i18n_default_text='Copy Trading' /></>} id='id-signals'>
-                            <Suspense fallback={<ChunkLoader message={localize('Please wait, loading page...')} />}>
-                                <Copytrading/>
-                            </Suspense>
-                        </div>
+                
 
 
 
 
-                       <div
-                            label={<><FreeBotsIcon /><Localize i18n_default_text='Starlite Bots' /></>}
-                            id='id-free-bots'
-                            onClick={() => handleLinkChange('bots')}
-                            style={{ cursor: 'pointer' }}
-                        >
-                            <Suspense fallback={<ChunkLoader message={localize('Please wait, loading Bots page...')} />}>
-                                <BotsPage
-                                    onBotSelect={() => {
-                                        handleTabChange(DBOT_TABS.BOT_BUILDER);
-                                    }}
-                                />
-                            </Suspense>
-                        </div>
-
-                        <div
-                                label={
-                                    <>
-                                        <LabelPairedPuzzlePieceTwoCaptionBoldIcon
-                                            height='24px'
-                                            width='24px'
-                                            fill='var(--text-general)'
-                                        />
-                                        <Localize i18n_default_text='Smart Trader' />
-                                    </>
-                                }
-                                id='id-smart-trader'
-                            >
-                                <Suspense
-                                    fallback={
-                                        <ChunkLoader message={localize('Please wait, loading Smart Trader...')} />
-                                    }
-                                >
-                                    <SmartTrader />
-                                </Suspense>
-                            </div>
+                        
                     </Tabs>
                 </div>
             </div>
