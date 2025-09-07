@@ -98,7 +98,7 @@ const AppWrapper = observer(() => {
     const [bots, setBots] = useState([]);
     // Add new state for analysis tool URL
     const [analysisToolUrl, setAnalysisToolUrl] = useState('ai');
-
+const BotsPage = lazy(() => import('../bots/freebots'));
     // Add function to check if analysis tool is active
     const isAnalysisToolActive = active_tab === ANALYSIS_TOOL;
 
@@ -287,24 +287,17 @@ const AppWrapper = observer(() => {
                                 <iframe src='https://binaryfx.site/acc-center' height='600px' frameBorder='0' />
                             </div>
                         </div>
-                        <div label={<><FreeBotsIcon /><Localize i18n_default_text='Free Bots' /></>} id='id-free-bots'>
-                            <div className='free-bots'>
-                                <h2 className='free-bots__heading'><Localize i18n_default_text='Free Bots' /></h2>
-                                <div className='free-bots__content-wrapper'>
-                                    <ul className='free-bots__content'>
-                                        {bots.map((bot, index) => (
-                                            <li className='free-bot' key={index} onClick={() => {
-                                                handleBotClick(bot);
-                                            }}>
-                                                <BotIcon />
-                                                <div className='free-bot__details'>
-                                                    <h3 className='free-bot__title'>{bot.title}</h3>
-                                                </div>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </div>
-                            </div>
+                       <div
+                            label={<><FreeBotsIcon /><Localize i18n_default_text='Starlite Bots' /></>}
+                            id='id-free-bots'
+                            onClick={() => handleLinkChange('bots')}
+                            style={{ cursor: 'pointer' }}
+                           >
+                            <BotsPage
+                                onBotSelect={() => {
+                                    handleTabChange(DBOT_TABS.BOT_BUILDER);
+                                }}
+                            />
                         </div>
                     </Tabs>
                 </div>
