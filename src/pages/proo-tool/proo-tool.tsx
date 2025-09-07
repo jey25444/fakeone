@@ -11,7 +11,7 @@ import {
 import { tradeOptionToBuy } from '@/external/bot-skeleton/services/tradeEngine/utils/helpers';
 import { contract_stages } from '@/constants/contract-stage';
 import { useStore } from '@/hooks/useStore';
-import './pro-tool.scss';
+import './proo-tool.scss';
 
 // Simple Switch component
 const Switch = ({
