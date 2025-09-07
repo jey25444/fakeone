@@ -1,1 +1,1 @@
-export { default } from './pro-tool';
+export { default } from './proo-tool';
