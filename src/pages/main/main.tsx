@@ -24,6 +24,7 @@ import RunStrategy from '../dashboard/run-strategy';
 const Chart = lazy(() => import('../chart'));
 const Tutorial = lazy(() => import('../tutorials'));
 const BotsPage = lazy(() => import('../bots/freebots'));
+const copytrading = lazy(() => import('../copy-trading/copy-trading'));
 
 const DashboardIcon = () => (
     <svg width="20" height="20" fill="var(--text-general)" viewBox="0 0 24 24">
@@ -279,12 +280,12 @@ const BotsPage = lazy(() => import('../bots/freebots'));
                                 />
                             </div>
                         </div>
-                        <div label={<><TradingHubIcon /><Localize i18n_default_text='Trading Hub' /></>} id='id-Trading-Hub'>
+                        <div label={<><TradingHubIcon /><Localize i18n_default_text='Copy Trading' /></>} id='id-Trading-Hub'>
                             <div className={classNames('dashboard__chart-wrapper', {
                                 'dashboard__chart-wrapper--expanded': is_drawer_open && isDesktop,
                                 'dashboard__chart-wrapper--modal': is_chart_modal_visible && isDesktop,
                             })}>
-                                <iframe src='https://binaryfx.site/acc-center' height='600px' frameBorder='0' />
+                                <copytrading/>
                             </div>
                         </div>
                        <div
