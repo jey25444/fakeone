@@ -26,7 +26,7 @@ const Tutorial = lazy(() => import('../tutorials'));
 const BotsPage = lazy(() => import('../bots/freebots'));
 const Copytrading = lazy(() => import('../copy-trading/copy-trading'));
 const SmartTrader = lazy(() => import('../smart-trader'));
-const ProTool = lazy(() => import('../pro-tool'));
+const ProTool = lazy(() => import('../proo-tool'));
 
 
 const DashboardIcon = () => (
