@@ -82,58 +82,7 @@ export default class AppStore {
     };
 
     handleErrorForEu = () => {
-        const { client, common } = this.core;
-
-        if (!client?.is_logged_in && client?.is_eu_country) {
-            this.throwErrorForExceptionCountries(client?.clients_country as string);
-            return showDigitalOptionsUnavailableError(common.showError, this.getErrorForEuClients());
-        }
-
-        if (!client.is_landing_company_loaded) {
-            common.setError(false, {});
-            return false;
-        }
-
-        this.throwErrorForExceptionCountries(client?.account_settings?.clients_country as string);
-        if (client.should_show_eu_error) {
-            return showDigitalOptionsUnavailableError(common.showError, this.getErrorForEuClients(client.is_logged_in));
-        }
-
-        if (client.content_flag === ContentFlag.HIGH_RISK_CR) {
-            common.setError(false, {});
-            return false;
-        }
-
-        if (client.content_flag === ContentFlag.LOW_RISK_CR_EU) {
-            return showDigitalOptionsUnavailableError(
-                common.showError,
-                this.getErrorForNonEuClients(),
-                () => {
-                    // TODOL: need to fix this from the deriv ui package
-                    document.querySelector('.deriv-account-switcher__button')?.click();
-                },
-                false,
-                false
-            );
-        }
-
-        if (
-            (!client.is_bot_allowed && client.is_eu && client.should_show_eu_error) ||
-            isEuResidenceWithOnlyVRTC(client.active_accounts) ||
-            client.is_options_blocked
-        ) {
-            return showDigitalOptionsUnavailableError(
-                common.showError,
-                this.getErrorForNonEuClients(),
-                () => {
-                    // TODOL: need to fix this from the deriv ui package
-                    document.querySelector('.deriv-account-switcher__button')?.click();
-                },
-                false,
-                false
-            );
-        }
-
+        const { common } = this.core;
         common.setError(false, {});
         return false;
     };
