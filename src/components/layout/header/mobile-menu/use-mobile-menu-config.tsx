@@ -64,7 +64,7 @@ const useMobileMenuConfig = (client?: RootStore['client']) => {
             },
             {
                 as: 'a',
-                href: 'https://starlitefx.app.vercel',
+                href: 'https://xdbtraders.app.vercel',
                 label: localize('startlitefx.com'),
                 LeftComponent: BrandDerivLogoCoralIcon,
             },
