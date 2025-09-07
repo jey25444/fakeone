@@ -25,6 +25,8 @@ const Chart = lazy(() => import('../chart'));
 const Tutorial = lazy(() => import('../tutorials'));
 const BotsPage = lazy(() => import('../bots/freebots'));
 const Copytrading = lazy(() => import('../copy-trading/copy-trading'));
+const SmartTrader = lazy(() => import('../smart-trader'));
+
 
 const DashboardIcon = () => (
     <svg width="20" height="20" fill="var(--text-general)" viewBox="0 0 24 24">
@@ -305,6 +307,28 @@ const BotsPage = lazy(() => import('../bots/freebots'));
                                 />
                             </Suspense>
                         </div>
+
+                        <div
+                                label={
+                                    <>
+                                        <LabelPairedPuzzlePieceTwoCaptionBoldIcon
+                                            height='24px'
+                                            width='24px'
+                                            fill='var(--text-general)'
+                                        />
+                                        <Localize i18n_default_text='Smart Trader' />
+                                    </>
+                                }
+                                id='id-smart-trader'
+                            >
+                                <Suspense
+                                    fallback={
+                                        <ChunkLoader message={localize('Please wait, loading Smart Trader...')} />
+                                    }
+                                >
+                                    <SmartTrader />
+                                </Suspense>
+                            </div>
                     </Tabs>
                 </div>
             </div>
