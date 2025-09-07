@@ -258,7 +258,7 @@ const BotsPage = lazy(() => import('../bots/freebots'));
                             </Suspense>
                         </div>
 
-                                <div label={<><AnalysisToolIcon /><Localize i18n_default_text='Proo Tool' /></>} id='id-signals'>
+                                <div label={<><AnalysisToolIcon /><Localize i18n_default_text='Pro Tool' /></>} id='id-signals'>
                             <Suspense fallback={<ChunkLoader message={localize('Please wait, loading page...')} />}>
                                 <ProTool/>
                             </Suspense>
