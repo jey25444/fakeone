@@ -27,8 +27,7 @@ const BotsPage = lazy(() => import('../bots/freebots'));
 const Copytrading = lazy(() => import('../copy-trading/copy-trading'));
 const SmartTrader = lazy(() => import('../smart-trader'));
 const ProTool = lazy(() => import('../proo-tool'));
-const Signals = lazy(() => import('../signals'));
-const TradingView = lazy(() => import('../tradingview'));
+
 
 
 
@@ -267,17 +266,7 @@ const BotsPage = lazy(() => import('../bots/freebots'));
                             </Suspense>
                         </div>
 
-                                <div label={<><ChartsIcon /><Localize i18n_default_text='Trading View' /></>} id='id-signals'>
-                            <Suspense fallback={<ChunkLoader message={localize('Please wait, loading page...')} />}>
-                                <TradingView/>
-                            </Signal>
-                        </div>
-
-                                <div label={<><AnalysisToolIcon /><Localize i18n_default_text='Signals' /></>} id='id-signals'>
-                            <Suspense fallback={<ChunkLoader message={localize('Please wait, loading page...')} />}>
-                                <Signals/>
-                            </Suspense>
-                        </div>
+                              
 
 
 
