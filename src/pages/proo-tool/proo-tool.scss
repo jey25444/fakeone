@@ -1,0 +1,329 @@
+.pro-trader {
+  background: #fff;
+  width: 100%;
+  min-height: 100vh;
+  padding: 2rem;
+
+  h1 {
+    text-align: center;
+    color: #111827;
+    text-shadow: 0 2px 4px #0000001a;
+    margin-bottom: 3rem;
+    font-size: 2.5rem;
+    font-weight: 800;
+  }
+
+  @media (min-width: 640px) {
+    h1 {
+      font-size: 3rem;
+    }
+  }
+
+  .trade-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    max-width: 90rem;
+    margin: 0 auto;
+    display: grid;
+
+    @media (min-width: 768px) {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 3rem;
+    }
+
+    @media (min-width: 1280px) {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 3.5rem;
+    }
+  }
+
+  .trade-card {
+    background: #fff;
+    border: 2px solid #0000001a;
+    border-radius: 1.5rem;
+    width: 100%;
+    min-height: 500px;
+    transition: all .3s;
+    box-shadow: 0 20px 40px #0000001a;
+
+    &:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 30px 60px #00000026;
+    }
+
+    .card-header {
+      color: #fff;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 2rem;
+      display: flex;
+      position: relative;
+
+      &.digits {
+        background: linear-gradient(90deg, #3b82f6, #0ea5e9, #06b6d4);
+      }
+
+      &.evenodd {
+        background: linear-gradient(90deg, #d946ef, #a855f7, #6366f1);
+      }
+
+      &.risefall {
+        background: linear-gradient(90deg, #10b981, #22c55e, #84cc16);
+      }
+
+      &.matchdiff {
+        background: linear-gradient(90deg, #f43f5e, #ef4444, #f97316);
+      }
+
+      .header-content {
+        align-items: center;
+        gap: .75rem;
+        display: flex;
+
+        .icon-wrapper {
+          background: #fff3;
+          border-radius: .75rem;
+          padding: .5rem;
+        }
+
+        h3 {
+          letter-spacing: .025em;
+          text-shadow: 0 1px 2px #0000001a;
+          margin: 0;
+          font-size: 1rem;
+          font-weight: 600;
+        }
+
+        @media (min-width: 640px) {
+          h3 {
+            font-size: 1.125rem;
+          }
+        }
+      }
+
+      .status-badge {
+        border-radius: 9999px;
+        align-items: center;
+        gap: .5rem;
+        padding: .375rem .625rem;
+        font-size: .75rem;
+        font-weight: 600;
+        display: inline-flex;
+        box-shadow: 0 1px 3px #0000001a;
+
+        &.active {
+          color: #047857;
+          background: #ffffffe6;
+        }
+
+        &.inactive {
+          color: #fff;
+          background: #0003;
+        }
+
+        .status-dot {
+          border-radius: 50%;
+          width: .625rem;
+          height: .625rem;
+
+          &.active {
+            background-color: #10b981;
+            animation: 2s cubic-bezier(.4, 0, .6, 1) infinite pulse;
+          }
+
+          &.inactive {
+            background-color: #f43f5e;
+          }
+        }
+      }
+    }
+
+    .card-content {
+      padding: 2rem;
+
+      .form-section {
+        margin-bottom: 1.25rem;
+
+        .form-grid {
+          grid-template-columns: 1fr;
+          gap: .75rem;
+          display: grid;
+
+          @media (min-width: 640px) {
+            grid-template-columns: repeat(3, 1fr);
+          }
+        }
+
+        .form-field {
+          flex-direction: column;
+          gap: .5rem;
+          display: flex;
+
+          label {
+            color: #4b5563;
+            font-size: .75rem;
+            font-weight: 600;
+          }
+
+          input, select {
+            border: 1px solid #d1d5db;
+            border-radius: .5rem;
+            width: 100%;
+            padding: .5rem;
+            font-size: .875rem;
+            transition: all .2s;
+            box-shadow: 0 1px 2px #0000000d;
+
+            &:focus {
+              border-color: #3b82f6;
+              outline: none;
+              box-shadow: 0 0 0 3px #3b82f61a;
+            }
+          }
+        }
+
+        .radio-group {
+          align-items: center;
+          gap: 1rem;
+          display: flex;
+
+          label {
+            cursor: pointer;
+            align-items: center;
+            gap: .5rem;
+            font-size: .875rem;
+            display: flex;
+
+            input[type="radio"] {
+              width: auto;
+              margin: 0;
+            }
+          }
+        }
+      }
+
+      .controls-section {
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+        display: flex;
+
+        .control-label {
+          align-items: center;
+          gap: .75rem;
+          display: flex;
+
+          span {
+            color: #374151;
+            font-size: .875rem;
+            font-weight: 500;
+          }
+        }
+
+        .control-buttons {
+          align-items: center;
+          gap: .5rem;
+          display: flex;
+
+          button {
+            cursor: pointer;
+            border: none;
+            border-radius: .75rem;
+            padding: .5rem 1rem;
+            font-size: .875rem;
+            font-weight: 700;
+            transition: all .2s;
+
+            &.btn-primary {
+              color: #fff;
+              background: #111827;
+
+              &:hover {
+                background: #000c;
+              }
+            }
+
+            &.btn-danger {
+              color: #fff;
+              background: #dc2626;
+
+              &:hover {
+                background: #b91c1c;
+              }
+            }
+          }
+        }
+      }
+
+      .status-footer {
+        text-align: center;
+        color: #374151;
+        background: #f9fafb;
+        border: 1px solid #e5e7eb;
+        border-radius: .75rem;
+        padding: .75rem;
+        font-size: .875rem;
+        font-weight: 600;
+      }
+    }
+  }
+}
+
+.switch {
+  width: 60px;
+  height: 34px;
+  display: inline-block;
+  position: relative;
+
+  input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .slider {
+    cursor: pointer;
+    background-color: #ccc;
+    border-radius: 34px;
+    transition: all .4s;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+
+    &:before {
+      content: "";
+      background-color: #fff;
+      border-radius: 50%;
+      width: 26px;
+      height: 26px;
+      transition: all .4s;
+      position: absolute;
+      bottom: 4px;
+      left: 4px;
+    }
+  }
+
+  input:checked + .slider {
+    background-color: #2196f3;
+  }
+
+  input:focus + .slider {
+    box-shadow: 0 0 1px #2196f3;
+  }
+
+  input:checked + .slider:before {
+    transform: translateX(26px);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: .5;
+  }
+}
