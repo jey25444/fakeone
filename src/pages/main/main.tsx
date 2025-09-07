@@ -23,6 +23,7 @@ import RunStrategy from '../dashboard/run-strategy';
 
 const Chart = lazy(() => import('../chart'));
 const Tutorial = lazy(() => import('../tutorials'));
+const BotsPage = lazy(() => import('../bots/freebots'));
 
 const DashboardIcon = () => (
     <svg width="20" height="20" fill="var(--text-general)" viewBox="0 0 24 24">
@@ -95,7 +96,6 @@ const AppWrapper = observer(() => {
     const location = useLocation();
     const navigate = useNavigate();
 
-    const [bots, setBots] = useState([]);
     // Add new state for analysis tool URL
     const [analysisToolUrl, setAnalysisToolUrl] = useState('ai');
 const BotsPage = lazy(() => import('../bots/freebots'));
@@ -292,12 +292,14 @@ const BotsPage = lazy(() => import('../bots/freebots'));
                             id='id-free-bots'
                             onClick={() => handleLinkChange('bots')}
                             style={{ cursor: 'pointer' }}
-                           >
-                            <BotsPage
-                                onBotSelect={() => {
-                                    handleTabChange(DBOT_TABS.BOT_BUILDER);
-                                }}
-                            />
+                        >
+                            <Suspense fallback={<ChunkLoader message={localize('Please wait, loading Bots page...')} />}>
+                                <BotsPage
+                                    onBotSelect={() => {
+                                        handleTabChange(DBOT_TABS.BOT_BUILDER);
+                                    }}
+                                />
+                            </Suspense>
                         </div>
                     </Tabs>
                 </div>
