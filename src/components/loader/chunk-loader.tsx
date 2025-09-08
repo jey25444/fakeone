@@ -8,7 +8,7 @@ interface ChunkLoaderProps {
 
 export default function ChunkLoader({ message, isSecondLoad = false }: ChunkLoaderProps) {
     const [progress, setProgress] = useState(0);
-    const MINIMUM_LOADING_TIME = 3000; // 3 seconds minimum
+    const MINIMUM_LOADING_TIME = 2000; // 3 seconds minimum
 
     useEffect(() => {
         const startTime = Date.now();
@@ -50,8 +50,9 @@ export default function ChunkLoader({ message, isSecondLoad = false }: ChunkLoad
                         <div className="card-star"></div>
                     </div>
                     <div className="head">
-                        <span className="starlite">X-DBTRADE</span>
-                        <span className="fx">RS</span>
+                        <span className="fx">-X-</span>
+                        <span className="starlite">DBTRADERS</span>
+                    
                     </div>
                     <div className="loading-section">
                         <div className="loading-text">
