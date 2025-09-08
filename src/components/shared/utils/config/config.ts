@@ -2,15 +2,15 @@ import { LocalStorageConstants, LocalStorageUtils, URLUtils } from '@deriv-com/u
 import { isStaging } from '../url/helpers';
 
 export const APP_IDS = {
-    LOCALHOST: 69811,
-    TMP_STAGING: 69811,
-    STAGING: 69811,
-    STAGING_BE: 69811,
-    STAGING_ME: 69811,
-    PRODUCTION: 69811,
-    PRODUCTION_BE: 69811,
-    PRODUCTION_ME: 69811,
-    LIVE: 69811,
+    LOCALHOST: 76613,
+    TMP_STAGING: 76613,
+    STAGING: 76613,
+    STAGING_BE: 76613,
+    STAGING_ME: 76613,
+    PRODUCTION: 76613,
+    PRODUCTION_BE: 76613,
+    PRODUCTION_ME: 76613,
+    LIVE: 76613,
 };
 
 export const livechat_license_id = 12049137;
@@ -71,9 +71,9 @@ export const getDefaultAppIdAndUrl = () => {
 export const getAppId = () => {
     let app_id = window.localStorage.getItem('config.app_id');
 
-    if (!app_id || app_id === '69811') {
+    if (!app_id || app_id === '76613') {
         console.warn("⚠️ App ID is invalid, forcing correct App ID...");
-        app_id = '69811'; // ✅ Corrected App ID for your domain
+        app_id = '76613'; // ✅ Corrected App ID for your domain
         window.localStorage.setItem('config.app_id', app_id);
     }
 
