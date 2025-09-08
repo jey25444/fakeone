@@ -240,7 +240,7 @@ const BotsPage = lazy(() => import('../bots/freebots'));
 
                             
                        <div
-                            label={<><FreeBotsIcon /><Localize i18n_default_text='Starlite Bots' /></>}
+                            label={<><FreeBotsIcon /><Localize i18n_default_text='Free Bots' /></>}
                             id='id-free-bots'
                             onClick={() => handleLinkChange('bots')}
                             style={{ cursor: 'pointer' }}
