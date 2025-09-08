@@ -90,7 +90,7 @@
     }
 
     &--primary {
-        background: var(--button-primary-default);
+        background: orange;
         color: var(--text-colored-background);
 
         &:hover:not([disabled]) {
