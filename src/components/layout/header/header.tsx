@@ -247,14 +247,7 @@ const AppHeader = observer(() => {
             <Wrapper variant='left'>
                 <AppLogo />
                 <MobileMenu />
-                <InfoIcon />
-                <button
-                    className="app-header__toggle"
-                    onClick={handleToggle}
-                    aria-pressed={isToggled}
-                >
-                    {isToggled ? 'ON' : 'OFF'}
-                </button>
+                
             </Wrapper>
             <Wrapper variant='right'>{renderAccountSection()}</Wrapper>
 
